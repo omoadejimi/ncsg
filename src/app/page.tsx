@@ -194,6 +194,7 @@ export default function HomePage() {
             </p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
+                { title: "Give feedback", href: "/docs/operations/feedback" },
                 { title: "Open governance", href: "/docs/operations/governance" },
                 { title: "Propose a change", href: "/docs/operations/proposal-process" },
                 { title: "Editorial standards", href: "/docs/operations/editorial-standards" },

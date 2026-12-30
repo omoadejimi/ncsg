@@ -4,6 +4,16 @@ You don't need to know how to code to improve this guide. If you can write
 clearly and you care about good content for Nigerian users, you can
 contribute. This page explains how, in plain steps.
 
+## Give feedback without editing a file
+
+Use the [feedback process](https://ncsg.guide/docs/operations/feedback) to report
+a problem, ask a question, propose guidance or share research and adoption
+findings. The forms create public GitHub issues and require a GitHub account.
+Leave out personal, confidential and raw customer or participant information.
+A short description is enough for ordinary feedback; a fix or study is not
+required. Maintainers use [the triage runbook](docs/feedback-triage.md) to track
+the next step, decision and publication follow-up.
+
 Everything happens on GitHub, the website where the guide's content lives.
 You'll need a free GitHub account — sign up at [github.com](https://github.com)
 if you don't have one. It takes two minutes.
@@ -131,9 +141,9 @@ guide consistent and evidence-based.
 
 ## What happens after you submit
 
-1. An editor reads your change, usually within two weeks.
+1. An editor aims to give an initial review within two weeks. This is a volunteer target, not a guaranteed deadline or final decision.
 2. They might accept it as-is, suggest small adjustments, or explain why it
    doesn't fit — always with reasons.
-3. Once accepted, your change goes live automatically, and you're credited.
+3. Once a change is merged and published, maintainers link the live result and record changelog credit according to your preference.
 
 Thank you for helping make digital products clearer for Nigerian users.

@@ -134,8 +134,8 @@ browser. Build the site with `npm run build`, then run `npm run test:e2e`.
 The tests start a local production server on port 3100 and cover search
 keyboard and pointer behaviour, viewport-sized mobile navigation, focus isolation
 and restoration, keyboard table scrolling, literal BVN codes, no-JavaScript
-redirects, scope and citation guidance, and production and social metadata
-across all 25 public pages.
+redirects, feedback routes, scope and citation guidance, and production and social metadata
+across all 26 public pages.
 They block analytics requests. The sharing image is generated at build time.
 
 The mobile project emulates Chromium on a phone. These checks do not replace
