@@ -3,7 +3,7 @@ export const site = {
   name: "Nigerian Content Style Guide",
   shortName: "NCSG",
   description:
-    "An open-source content style guide helping teams create clear, inclusive and accessible digital experiences for Nigerian users.",
+    "An open-source content style guide for UX writing and content design for Nigerian audiences, covering Nigerian English, interface patterns and accessibility.",
   url: "https://ncsg.guide",
   github: "https://github.com/omoadejimi/ncsg",
   locale: "en_NG",

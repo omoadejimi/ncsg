@@ -105,8 +105,8 @@ for (const slug of ["forms", "error-messages"]) {
 test("all public pages and discovery metadata use the production domain", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
-  expect(urls).toHaveLength(24);
-  expect(new Set(urls).size).toBe(24);
+  expect(urls).toHaveLength(25);
+  expect(new Set(urls).size).toBe(25);
   for (const url of urls) {
     expect(url).toMatch(/^https:\/\/ncsg\.guide(?:\/docs\/[^\s]+)?$/);
     const pathname = new URL(url).pathname;
@@ -121,6 +121,10 @@ test("all public pages and discovery metadata use the production domain", async 
     if (pathname !== "/") {
       const jsonLd = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
       expect(JSON.parse(jsonLd ?? "{}").url).toBe(url);
+      const sourcePath = `content${pathname}.mdx`;
+      expect(html).toContain(`href="https://github.com/omoadejimi/ncsg/blob/main/${sourcePath}"`);
+      expect(html).toContain(`href="https://github.com/omoadejimi/ncsg/commits/main/${sourcePath}"`);
+      expect(html).toContain("Cite this page");
     }
   }
   expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://ncsg.guide/sitemap.xml");
