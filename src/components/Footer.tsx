@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 
 const footerLinks = [
+  { title: "About this guide", href: "/docs/foundations/about-this-guide" },
   { title: "Principles", href: "/docs/foundations/principles" },
   { title: "Contribution guidelines", href: "/docs/operations/how-to-contribute" },
   { title: "Governance", href: "/docs/operations/governance" },

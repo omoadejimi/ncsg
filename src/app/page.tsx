@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 /**
  * Homepage.
  *
- * Structure follows the brief: hero → why it matters → featured
+ * Structure: hero → use and scope → why it matters → featured
  * guidance → open source → footer (global). The design spends its one
  * expressive moment on the hero (Newsreader display type over the
  * tri-band rule); everything below stays quiet and scannable.
@@ -68,20 +68,24 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "WebSite",
         "@id": `${site.url}/#website`, name: site.name, alternateName: site.shortName, url: site.url,
+        description: site.description, inLanguage: "en-NG",
       }) }} />
       {/* ---- Hero ---- */}
       <section className="border-b border-line dark:border-line-dark">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="max-w-3xl">
             <div className="h-1.5 w-24 triband" aria-hidden="true" />
-            <h1 className="mt-8 font-display text-5xl leading-[1.05] sm:text-7xl">
+            <p className="mt-8 text-sm font-semibold text-green-700 dark:text-green-500">
+              Nigerian Content Style Guide (NCSG)
+            </p>
+            <h1 className="mt-4 font-display text-5xl leading-[1.05] sm:text-7xl">
               Write for Nigeria
               <br />
               <em className="text-green-700 dark:text-green-500">Design for everyone</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft dark:text-[#A8B3AC]">
               The Nigerian Content Style Guide is an open-source guide designed to help
-              content and product teams create clear, inclusive, and accessible digital experiences for Nigerian users.
+              content designers, UX writers and product teams create clear, inclusive and accessible digital experiences for Nigerian audiences.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
@@ -99,6 +103,32 @@ export default function HomePage() {
                 Contribute on GitHub
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="use-heading" className="border-b border-line dark:border-line-dark">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="max-w-3xl">
+            <h2 id="use-heading" className="font-display text-3xl sm:text-4xl">
+              When to use NCSG
+            </h2>
+            <p className="mt-4 leading-relaxed text-ink-soft dark:text-[#A8B3AC]">
+              Use this guide when writing or reviewing digital content for people in Nigeria,
+              including forms, payment journeys, notifications and error messages. It brings
+              Nigerian language and service contexts into everyday content decisions.
+            </p>
+            <p className="mt-4 leading-relaxed text-ink-soft dark:text-[#A8B3AC]">
+              Start with guidance for your task, check its evidence and limits, then adapt the
+              wording to your users and service. Use NCSG alongside your brand voice,
+              accessibility standards and verified service requirements.
+            </p>
+            <Link
+              href="/docs/foundations/about-this-guide"
+              className="mt-6 inline-block font-semibold text-green-700 underline underline-offset-4 hover:text-green-600 dark:text-green-500"
+            >
+              About the guide, how to use it and how to cite it
+            </Link>
           </div>
         </div>
       </section>

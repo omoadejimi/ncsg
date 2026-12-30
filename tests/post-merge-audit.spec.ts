@@ -90,6 +90,7 @@ test("search dismisses a filled input with one Escape and finds offline guidance
 test("overflowing transaction table can be reached and scrolled with a keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/docs/patterns/error-messages");
+  await page.evaluate(() => document.fonts.ready);
   const region = page.getByRole("region", { name: "Scrollable table" });
   await expect(region).toHaveAttribute("tabindex", "0");
   await page.getByRole("main").focus();
@@ -97,6 +98,7 @@ test("overflowing transaction table can be reached and scrolled with a keyboard"
     await page.keyboard.press("Tab");
   }
   await expect(region).toBeFocused();
+  await region.scrollIntoViewIfNeeded();
   await page.keyboard.press("ArrowRight");
   await expect.poll(() => region.evaluate(e => e.scrollLeft)).toBeGreaterThan(0);
   await page.setViewportSize({ width: 1365, height: 900 });
@@ -121,7 +123,7 @@ test("HTTP redirects preserve queries and work without JavaScript", async ({ req
 test("all public pages have specific social metadata, edit dates and a fetchable image", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  expect(urls).toHaveLength(24);
+  expect(urls).toHaveLength(25);
   const titles = new Set<string>();
   for (const url of urls) {
     const response = await request.get(new URL(url).pathname);
@@ -136,10 +138,14 @@ test("all public pages have specific social metadata, edit dates and a fetchable
     expect(html).toContain('rel="icon"');
     if (new URL(url).pathname !== "/") {
       expect(html).toContain("Specialist review not recorded");
-      expect(html).toContain('dateTime="2026-10-31"');
+      const dateModified = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]).dateModified;
+      expect(dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(html).toContain(`dateTime="${dateModified}"`);
+      const sitemapEntry = sitemap.match(/<url>[\s\S]*?<\/url>/g)?.find(entry => entry.includes(`<loc>${url}</loc>`));
+      expect(sitemapEntry).toContain(`<lastmod>${dateModified}</lastmod>`);
     }
   }
-  expect(titles.size).toBe(24);
+  expect(titles.size).toBe(25);
   const image = await request.get("/social-card.png");
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toContain("image/png");

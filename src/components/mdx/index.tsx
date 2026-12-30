@@ -84,7 +84,7 @@ export const mdxComponents = {
   strong: (props: any) => <strong className="font-semibold" {...props} />,
   blockquote: (props: any) => (
     <blockquote
-      className="mt-4 border-l-2 border-green-600 pl-4 italic text-ink-soft dark:text-[#A8B3AC]"
+      className="mt-4 break-words border-l-2 border-green-600 pl-4 italic text-ink-soft dark:text-[#A8B3AC]"
       {...props}
     />
   ),

@@ -19,6 +19,7 @@ export const navigation: NavSection[] = [
   {
     title: "Foundations",
     items: [
+      { title: "About this guide", href: "/docs/foundations/about-this-guide" },
       { title: "Principles", href: "/docs/foundations/principles" },
       { title: "Plain language", href: "/docs/foundations/plain-language" },
       { title: "Accessibility", href: "/docs/foundations/accessibility" },

@@ -62,16 +62,26 @@ export default async function DocPage({ params }: Props) {
       ? allNavItems[flatIndex + 1]
       : undefined;
   const section = allNavItems[flatIndex]?.section;
+  const canonicalUrl = `${site.url}${doc.href}`;
+  const sourcePath = `content/docs/${doc.slug.join("/")}.mdx`;
+  const editedDate = doc.updated
+    ? new Intl.DateTimeFormat("en-GB", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+      }).format(new Date(`${doc.updated}T00:00:00Z`))
+    : undefined;
 
   // Structured data: each guidance page is a TechArticle
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
+    "@id": `${canonicalUrl}#article`,
     headline: doc.title,
     description: doc.description,
-    url: `${site.url}${doc.href}`,
+    url: canonicalUrl,
+    inLanguage: "en-NG",
+    license: `${site.github}/blob/main/LICENSE`,
     ...(doc.updated ? { dateModified: doc.updated } : {}),
-    isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
+    isPartOf: { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url },
   };
 
   return (
@@ -101,10 +111,41 @@ export default async function DocPage({ params }: Props) {
 
           <aside aria-label="Page maintenance" className="mt-10 border-t border-line pt-4 text-sm leading-relaxed text-ink-soft dark:border-line-dark dark:text-[#A8B3AC]">
             <p>Responsible role: {doc.owner}. <Link href="/docs/operations/governance#content-maintenance" className="underline">How maintenance works</Link>.</p>
-            {doc.updated && <p>Last edited: <time dateTime={doc.updated}>{new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${doc.updated}T00:00:00Z`))}</time>.</p>}
+            {doc.updated && <p>Last edited: <time dateTime={doc.updated}>{editedDate}</time>.</p>}
             <p>{doc.reviewStatus}. An edit date does not establish specialist approval.</p>
             <p>Review trigger: {doc.reviewTrigger}.</p>
           </aside>
+
+          <details className="mt-6 border border-line p-4 text-sm leading-relaxed dark:border-line-dark">
+            <summary className="cursor-pointer font-semibold">Cite this page</summary>
+            <p className="mt-3 break-words">
+              Nigerian Content Style Guide contributors. “{doc.title}.” {site.name}.
+              {editedDate ? ` Last edited ${editedDate}.` : ""}{" "}
+              <a href={canonicalUrl} className="text-green-700 underline underline-offset-4 dark:text-green-500">
+                {canonicalUrl}
+              </a>
+              . Add the date you accessed this page.
+            </p>
+            <p className="mt-3">
+              For a fixed version, open the page history, choose a commit and use its permanent
+              file link. See{" "}
+              <Link href="/docs/foundations/about-this-guide#cite-a-page-and-identify-its-version" className="text-green-700 underline underline-offset-4 dark:text-green-500">
+                citation and reuse guidance
+              </Link>.
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              <li>
+                <a href={`${site.github}/blob/main/${sourcePath}`} className="text-green-700 underline underline-offset-4 dark:text-green-500">
+                  View page source
+                </a>
+              </li>
+              <li>
+                <a href={`${site.github}/commits/main/${sourcePath}`} className="text-green-700 underline underline-offset-4 dark:text-green-500">
+                  View page history
+                </a>
+              </li>
+            </ul>
+          </details>
 
           {/* Prev / next pagination */}
           <nav
