@@ -62,6 +62,7 @@ export const navigation: NavSection[] = [
   {
     title: "Content operations",
     items: [
+      { title: "Give feedback", href: "/docs/operations/feedback" },
       { title: "How to contribute", href: "/docs/operations/how-to-contribute" },
       { title: "Editorial standards", href: "/docs/operations/editorial-standards" },
       { title: "Proposal process", href: "/docs/operations/proposal-process" },

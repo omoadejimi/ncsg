@@ -64,6 +64,10 @@ export default async function DocPage({ params }: Props) {
   const section = allNavItems[flatIndex]?.section;
   const canonicalUrl = `${site.url}${doc.href}`;
   const sourcePath = `content/docs/${doc.slug.join("/")}.mdx`;
+  const feedbackUrl = `${site.github}/issues/new?${new URLSearchParams({
+    template: "01-feedback.yml",
+    page: canonicalUrl,
+  }).toString()}`;
   const editedDate = doc.updated
     ? new Intl.DateTimeFormat("en-GB", {
         day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
@@ -178,16 +182,34 @@ export default async function DocPage({ params }: Props) {
             )}
           </nav>
 
-          <p className="mt-8 text-sm text-ink-mute dark:text-[#8FA097]">
-            Spotted a problem with this page?{" "}
-            <a
-              href={`${site.github}/edit/main/content/docs/${doc.slug.join("/")}.mdx`}
-              className="font-medium text-green-700 underline underline-offset-4 dark:text-green-500"
-            >
-              Suggest an edit on GitHub
-            </a>
-            .
-          </p>
+          <section aria-labelledby="page-feedback-heading" className="mt-10 border-t border-line pt-6 dark:border-line-dark">
+            <h2 id="page-feedback-heading" className="text-lg font-semibold">Help improve this page</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft dark:text-[#A8B3AC]">
+              Report unclear wording, ask a question or tell us what would make this guidance
+              more useful. You do not need to edit a file.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft dark:text-[#A8B3AC]">
+              Feedback and your account name are public on GitHub. A GitHub account is
+              required. Leave out personal or confidential information.
+            </p>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+              <a href={feedbackUrl} className="font-medium text-green-700 underline underline-offset-4 dark:text-green-500">
+                Give feedback on this page
+              </a>
+              <Link href="/docs/operations/feedback" className="font-medium text-green-700 underline underline-offset-4 dark:text-green-500">
+                How feedback is handled
+              </Link>
+            </p>
+            <p className="mt-4 text-sm text-ink-mute dark:text-[#8FA097]">
+              Prefer to suggest wording?{" "}
+              <a
+                href={`${site.github}/edit/main/${sourcePath}`}
+                className="font-medium text-green-700 underline underline-offset-4 dark:text-green-500"
+              >
+                Suggest an edit on GitHub
+              </a>.
+            </p>
+          </section>
         </article>
       </main>
 

@@ -1,0 +1,71 @@
+name: Propose new or changed guidance
+description: Propose a new page, a changed recommendation, or a standardised term.
+title: "[Proposal]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for a new guidance page or a material change to an existing recommendation. Small corrections and questions can use the feedback form instead. Proposals follow the [proposal process](https://ncsg.guide/docs/operations/proposal-process), including at least 14 days for community comment.
+
+        A GitHub account is required. This issue and your GitHub username will be public. Remove contact details, customer or participant information, account numbers, BVNs, NINs, credentials and confidential material. A confidential reporting route is not yet available; see the [code of conduct](https://ncsg.guide/docs/operations/code-of-conduct).
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or proposed topic
+      description: Link the affected guide page, or name the topic for a new page.
+      placeholder: https://ncsg.guide/docs/... or a new topic
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: What problem should the guidance address?
+      description: Explain the content decision or user need, and why the current guidance does not address it.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What guidance do you propose?
+      description: Describe the recommendation or page you would like to add or change. Draft wording is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Audience and service context
+      description: Explain who the proposal is for and where it would apply. Summarise relevant language, task or service requirements without identifying individuals.
+    validations:
+      required: false
+  - type: textarea
+    id: source
+    attributes:
+      label: Evidence and open questions
+      description: Link public standards or research, or explain the basis of the proposal and what still needs research. Do not invent findings or upload confidential reports.
+    validations:
+      required: false
+  - type: textarea
+    id: replaces
+    attributes:
+      label: Existing guidance and alternatives
+      description: Identify what this would replace, related guidance, and any alternatives you considered.
+    validations:
+      required: false
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Changelog credit preference
+      description: This only affects credit for a resulting change. Your GitHub identity remains public on this issue.
+      options:
+        - Credit my GitHub username if this leads to a change
+        - Ask me before adding changelog credit
+        - No changelog credit needed
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-submission
+    attributes:
+      label: Before posting
+      options:
+        - label: I understand this issue and my GitHub username will be public, and I have removed private or sensitive information.
+          required: true

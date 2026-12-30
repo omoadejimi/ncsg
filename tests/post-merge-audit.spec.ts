@@ -123,7 +123,7 @@ test("HTTP redirects preserve queries and work without JavaScript", async ({ req
 test("all public pages have specific social metadata, edit dates and a fetchable image", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
-  expect(urls).toHaveLength(25);
+  expect(urls).toHaveLength(26);
   const titles = new Set<string>();
   for (const url of urls) {
     const response = await request.get(new URL(url).pathname);
@@ -145,7 +145,7 @@ test("all public pages have specific social metadata, edit dates and a fetchable
       expect(sitemapEntry).toContain(`<lastmod>${dateModified}</lastmod>`);
     }
   }
-  expect(titles.size).toBe(25);
+  expect(titles.size).toBe(26);
   const image = await request.get("/social-card.png");
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toContain("image/png");

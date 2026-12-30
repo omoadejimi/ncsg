@@ -3,6 +3,7 @@ import { site } from "@/lib/site";
 
 const footerLinks = [
   { title: "About this guide", href: "/docs/foundations/about-this-guide" },
+  { title: "Give feedback", href: "/docs/operations/feedback" },
   { title: "Principles", href: "/docs/foundations/principles" },
   { title: "Contribution guidelines", href: "/docs/operations/how-to-contribute" },
   { title: "Governance", href: "/docs/operations/governance" },

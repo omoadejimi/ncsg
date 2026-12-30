@@ -1,0 +1,76 @@
+name: Share research or an adoption finding
+description: Share a research finding, an experience applying NCSG, or a question that needs research.
+title: "[Evidence]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what you learned and its limits. An experience applying the guide is useful even when it is not a formal study. Please distinguish an observation from a tested finding.
+
+        A GitHub account is required. This issue and your GitHub username will be public. Share only material you are permitted to make public. Do not include participant identities, contact details, raw customer or support records, financial or identity numbers, credentials or confidential research.
+
+        A confidential reporting route is not yet available; see the [code of conduct](https://ncsg.guide/docs/operations/code-of-conduct). The [editorial standards](https://ncsg.guide/docs/operations/editorial-standards#evidence-and-limits) explain how NCSG records evidence.
+  - type: dropdown
+    id: evidence-type
+    attributes:
+      label: What are you sharing?
+      options:
+        - Research finding
+        - Experience applying the guide
+        - Observation or question that needs research
+    validations:
+      required: false
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or topic
+      description: Link the relevant guide page or name the topic.
+      placeholder: https://ncsg.guide/docs/...
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you learn?
+      description: Summarise the finding or experience, including what worked, what did not, and what remains uncertain. Explain whether it was observed or tested.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Method, audience and limitations
+      description: For research, include the method, dates, audience, sample size and limitations when known. For an adoption experience, describe the service context and how you assessed the wording. Use broad summaries that do not identify participants or customers.
+    validations:
+      required: false
+  - type: textarea
+    id: source
+    attributes:
+      label: Public report or supporting summary
+      description: Link a public source or give a summary you are permitted to share. If supporting material is confidential, explain its limits without uploading it or granting access to it.
+    validations:
+      required: false
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Implications for the guide
+      description: Suggest what the guide might change, retain or investigate next. This can remain an open question.
+    validations:
+      required: false
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Changelog credit preference
+      description: This only affects credit for a resulting change. Your GitHub identity remains public on this issue.
+      options:
+        - Credit my GitHub username if this leads to a change
+        - Ask me before adding changelog credit
+        - No changelog credit needed
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-submission
+    attributes:
+      label: Before posting
+      options:
+        - label: I understand this issue and my GitHub username will be public, and I have removed private or sensitive information.
+          required: true

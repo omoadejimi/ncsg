@@ -1,0 +1,78 @@
+name: Feedback, correction or question
+description: Ask a question, suggest a correction, or report a website or accessibility problem.
+title: "[Feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You do not need to propose a fix or provide research to give feedback.
+
+        A GitHub account is required. This issue and your GitHub username will be public. Do not include contact details, customer or participant information, account numbers, BVNs, NINs, passwords, or private screenshots and support records.
+
+        A confidential reporting route is not yet available. Read the [code of conduct](https://ncsg.guide/docs/operations/code-of-conduct) before sharing a sensitive concern. The [feedback process](https://ncsg.guide/docs/operations/feedback) explains what happens next.
+  - type: dropdown
+    id: feedback-type
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - Correction or unclear wording
+        - Question about the guidance
+        - Website problem
+        - Accessibility barrier
+        - Something else or not sure
+    validations:
+      required: false
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or topic
+      description: Paste the relevant guide URL or name the topic. Leave this blank for general feedback.
+      placeholder: https://ncsg.guide/docs/...
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like us to know?
+      description: Describe your question, the problem, or what was unclear. A short explanation is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would help?
+      description: Suggest an explanation, correction or outcome if you have one.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: For a website or access problem, include steps to reproduce it and the browser, device or assistive technology if relevant. Share only what you are comfortable making public.
+    validations:
+      required: false
+  - type: textarea
+    id: source
+    attributes:
+      label: Supporting public source
+      description: Add a public link or a short example if helpful. Evidence is optional. Do not upload private records or identifiable incidents.
+    validations:
+      required: false
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Changelog credit preference
+      description: This only affects credit for a resulting change. Your GitHub identity remains public on this issue.
+      options:
+        - Credit my GitHub username if this leads to a change
+        - Ask me before adding changelog credit
+        - No changelog credit needed
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-submission
+    attributes:
+      label: Before posting
+      options:
+        - label: I understand this issue and my GitHub username will be public, and I have removed private or sensitive information.
+          required: true
